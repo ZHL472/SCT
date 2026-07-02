@@ -1,0 +1,19 @@
+-- V004 机库管理表
+-- 2024-04-02
+CREATE TABLE IF NOT EXISTS `t_hangar` (
+  `id` BIGINT NOT NULL AUTO_INCREMENT,
+  `name` VARCHAR(64) NOT NULL,
+  `scenic_id` BIGINT NOT NULL,
+  `model` VARCHAR(64) DEFAULT NULL COMMENT '机库型号',
+  `lng` DECIMAL(10,7) NOT NULL,
+  `lat` DECIMAL(10,7) NOT NULL,
+  `capacity` INT NOT NULL DEFAULT 4,
+  `status` TINYINT NOT NULL DEFAULT 1,
+  `last_maintenance` DATETIME DEFAULT NULL,
+  `create_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  `update_time` DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+  PRIMARY KEY (`id`),
+  KEY `idx_scenic` (`scenic_id`)
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
+
+ALTER TABLE `t_drone` ADD COLUMN `hangar_slot` INT DEFAULT NULL COMMENT 'slot index in hangar' AFTER `hangar_id`;

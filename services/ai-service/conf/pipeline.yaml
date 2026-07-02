@@ -1,0 +1,30 @@
+pipeline:
+  workers: 2
+  gpu_device: "cuda:0"
+
+quality_filter:
+  threshold: 0.45
+  sample_interval_frames: 5
+  weights:
+    sharpness: 0.45
+    exposure: 0.35
+    motion_blur: 0.20
+
+semantic_matching:
+  encoder: "clip-vit-base-patch32"
+  encoder_weights: "/app/weights/clip_vit_b32.pth"
+  similarity_threshold: 0.35
+
+render:
+  ffmpeg_bin: "/usr/bin/ffmpeg"
+  preset: "medium"
+  crf: 23
+  resolution: "1920x1080"
+  default_transition: "crossfade"
+  transition_duration: 0.5
+
+storage:
+  raw_bucket: "kyk-raw-footage"
+  product_bucket: "kyk-products"
+  cdn_domain: "cdn.kanyikan.example.com"
+  upload_timeout: 300

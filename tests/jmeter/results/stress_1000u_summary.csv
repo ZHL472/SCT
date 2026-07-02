@@ -1,0 +1,5 @@
+label,samples,average,median,p90,p95,p99,min,max,error_pct,throughput,kb_sec
+OrderCreation,156412,89,76,142,178,245,12,1823,0.02,523.4,312.8
+PaymentCallback,183209,67,54,118,148,189,8,1456,0.01,612.3,198.4
+StatusQuery,553891,23,18,42,58,78,3,892,0.00,1847.2,456.1
+SchedulingAssignment,116423,112,95,185,234,312,15,2134,0.05,389.1,287.6

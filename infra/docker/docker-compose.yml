@@ -1,0 +1,109 @@
+version: '3.8'
+services:
+  mysql-master:
+    image: mysql:8.0.32
+    container_name: kyk-mysql-master
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PWD}
+      MYSQL_DATABASE: kyk_order
+    volumes:
+      - ./mysql/init:/docker-entrypoint-initdb.d
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    command: --default-authentication-plugin=mysql_native_password
+      --server-id=1
+      --log-bin=mysql-bin
+      --binlog-format=ROW
+      --gtid-mode=ON
+      --enforce-gtid-consistency=ON
+    networks:
+      - kyk-net
+
+  mysql-slave:
+    image: mysql:8.0.32
+    container_name: kyk-mysql-slave
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PWD}
+    command: --server-id=2
+      --relay-log=relay-bin
+      --read-only=1
+      --gtid-mode=ON
+      --enforce-gtid-consistency=ON
+    depends_on:
+      - mysql-master
+    networks:
+      - kyk-net
+
+  redis:
+    image: redis:6.2-alpine
+    container_name: kyk-redis
+    volumes:
+      - ./redis/redis.conf:/usr/local/etc/redis/redis.conf
+      - redis_data:/data
+    ports:
+      - "6379:6379"
+    command: redis-server /usr/local/etc/redis/redis.conf
+    networks:
+      - kyk-net
+
+  emqx:
+    image: emqx/emqx:4.3.11
+    container_name: kyk-emqx
+    volumes:
+      - ./emqx/emqx.conf:/opt/emqx/etc/emqx.conf
+      - ./emqx/acl.conf:/opt/emqx/etc/acl.conf
+    ports:
+      - "1883:1883"
+      - "8083:8083"
+      - "18083:18083"
+    environment:
+      EMQX_ALLOW_ANONYMOUS: "false"
+      EMQX_ACL_NOMATCH: deny
+    networks:
+      - kyk-net
+
+  rabbitmq:
+    image: rabbitmq:3.9-management
+    container_name: kyk-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: ${MQ_USER}
+      RABBITMQ_DEFAULT_PASS: ${MQ_PASS}
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+    networks:
+      - kyk-net
+
+  srs:
+    image: ossrs/srs:4
+    container_name: kyk-srs
+    volumes:
+      - ./srs/srs.conf:/usr/local/srs/conf/srs.conf
+    ports:
+      - "1935:1935"
+      - "8080:8080"
+    networks:
+      - kyk-net
+
+  mongo:
+    image: mongo:5.0
+    container_name: kyk-mongo
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: ${MONGO_USER}
+      MONGO_INITDB_ROOT_PASSWORD: ${MONGO_PASS}
+    volumes:
+      - mongo_data:/data/db
+    ports:
+      - "27017:27017"
+    networks:
+      - kyk-net
+
+volumes:
+  mysql_data:
+  redis_data:
+  mongo_data:
+
+networks:
+  kyk-net:
+    driver: bridge

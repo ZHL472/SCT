@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: kyk-common-config
+data:
+  MYSQL_HOST: "kyk-mysql.default.svc.cluster.local"
+  REDIS_HOST: "kyk-redis.default.svc.cluster.local"
+  MQTT_HOST: "kyk-emqx.default.svc.cluster.local"
+  MQ_HOST: "kyk-rabbitmq.default.svc.cluster.local"
+  MONGO_HOST: "kyk-mongo.default.svc.cluster.local"
+  SPRING_PROFILES_ACTIVE: "prod"
+  TZ: "Asia/Shanghai"

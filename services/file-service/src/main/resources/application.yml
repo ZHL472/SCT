@@ -1,0 +1,17 @@
+server:
+  port: 8086
+spring:
+  application:
+    name: file-service
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 500MB
+kyk:
+  oss:
+    endpoint: ${OSS_ENDPOINT:oss-cn-wuhan.aliyuncs.com}
+    access-key: ${OSS_AK:}
+    secret-key: ${OSS_SK:}
+    bucket-raw: kyk-raw-footage
+    bucket-product: kyk-products
+    cdn-domain: ${CDN_DOMAIN:cdn.kanyikan.example}

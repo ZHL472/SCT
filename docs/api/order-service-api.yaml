@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: KanYiKan Order Service
+  version: 1.2.0
+paths:
+  /order/create:
+    post:
+      summary: 创建订单
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [scenicId, comboId]
+              properties:
+                scenicId: { type: integer, format: int64 }
+                comboId: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: 订单创建成功
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/OrderCreateResp'
+  /order/status/{orderId}:
+    get:
+      summary: 查询订单状态
+      parameters:
+        - name: orderId
+          in: path
+          required: true
+          schema: { type: integer, format: int64 }
+      responses:
+        '200':
+          description: OK
+  /order/pay/callback:
+    post:
+      summary: 微信支付回调
+      requestBody:
+        content:
+          application/xml:
+            schema: { type: string }
+      responses:
+        '200': { description: SUCCESS }
+components:
+  schemas:
+    OrderCreateResp:
+      type: object
+      properties:
+        orderId: { type: integer, format: int64 }
+        orderNo: { type: string }
+        status: { type: string }
+        amount: { type: number }
+        payParams:
+          type: object
+          properties:
+            appId: { type: string }
+            timeStamp: { type: string }
+            nonceStr: { type: string }
+            package: { type: string }
+            signType: { type: string }
+            paySign: { type: string }

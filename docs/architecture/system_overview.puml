@@ -1,0 +1,50 @@
+@startuml
+!theme plain
+title KanYiKan System Architecture
+
+package "Presentation Layer" {
+  [WeChat Mini-Program] as MP
+  [Admin Web (Vue.js)] as AW
+  [API Gateway] as GW
+}
+
+package "Business Service Layer" {
+  [user-service] as US
+  [order-service] as OS
+  [scheduler-service] as SS
+  [message-service] as MS
+  [file-service] as FS
+  [ai-service] as AI
+}
+
+package "Hardware Access Layer" {
+  [MQTT Broker (EMQ X)] as MQTT
+  [GCS Gateway] as GCS
+  [SRS Streaming] as SRS
+}
+
+package "Data Layer" {
+  database "MySQL 8.0" as DB
+  database "Redis 6.x" as RD
+  database "MongoDB" as MG
+  storage "Alibaba OSS" as OSS
+}
+
+MP --> GW
+AW --> GW
+GW --> US
+GW --> OS
+GW --> SS
+GW --> FS
+GW --> AI
+OS --> DB
+OS --> RD
+SS --> MQTT
+SS --> RD
+SS --> MG
+MQTT --> GCS
+GCS --> SRS
+AI --> OSS
+FS --> OSS
+
+@enduml

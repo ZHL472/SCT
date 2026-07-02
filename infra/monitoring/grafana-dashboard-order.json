@@ -1,0 +1,32 @@
+{
+  "uid": "kyk-order-overview",
+  "title": "KYK Order Overview",
+  "timezone": "Asia/Shanghai",
+  "panels": [
+    {
+      "id": 1, "type": "stat", "title": "Active Orders",
+      "targets": [{"expr": "kyk_order_active_total"}],
+      "gridPos": {"h":4,"w":6,"x":0,"y":0}
+    },
+    {
+      "id": 2, "type": "timeseries", "title": "Order Create QPS",
+      "targets": [{"expr": "rate(kyk_order_create_total[1m])"}],
+      "gridPos": {"h":8,"w":12,"x":0,"y":4}
+    },
+    {
+      "id": 3, "type": "heatmap", "title": "FSM Transition Latency",
+      "targets": [{"expr": "rate(kyk_order_fsm_transition_duration_seconds_bucket[5m])"}],
+      "gridPos": {"h":8,"w":12,"x":12,"y":4}
+    },
+    {
+      "id": 4, "type": "piechart", "title": "Order Status Distribution",
+      "targets": [{"expr": "kyk_order_by_status"}],
+      "gridPos": {"h":8,"w":6,"x":6,"y":0}
+    }
+  ],
+  "templating": {
+    "list": [
+      {"name": "scenic_id", "type": "query", "query": "label_values(kyk_order_create_total, scenic_id)"}
+    ]
+  }
+}

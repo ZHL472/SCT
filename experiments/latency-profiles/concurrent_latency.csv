@@ -1,0 +1,17 @@
+concurrent_users,api,avg_rt_ms,p50_ms,p90_ms,p95_ms,p99_ms,qps,error_rate
+100,order_create,42,35,68,82,112,498,0.00
+100,payment_callback,31,26,52,64,89,587,0.00
+100,status_query,11,8,19,24,36,1789,0.00
+100,scheduling,56,48,92,108,145,376,0.01
+200,order_create,54,45,89,112,156,512,0.00
+200,payment_callback,39,33,67,84,118,601,0.00
+200,status_query,14,10,24,31,48,1823,0.00
+200,scheduling,71,60,118,142,198,382,0.02
+500,order_create,72,61,124,158,212,519,0.01
+500,payment_callback,52,44,92,116,162,608,0.01
+500,status_query,18,14,32,42,62,1841,0.00
+500,scheduling,89,76,152,186,268,386,0.03
+1000,order_create,89,76,142,178,245,523,0.02
+1000,payment_callback,67,54,118,148,189,612,0.01
+1000,status_query,23,18,42,58,78,1847,0.00
+1000,scheduling,112,95,185,234,312,389,0.05

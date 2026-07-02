@@ -1,0 +1,18 @@
+server:
+  port: 8085
+spring:
+  application:
+    name: message-service
+  redis:
+    host: ${REDIS_HOST:127.0.0.1}
+    port: 6379
+    database: 3
+kyk:
+  wx:
+    template:
+      order-paid: "XKl9_abc123"
+      flight-start: "XKl9_def456"
+      delivery-ready: "XKl9_ghi789"
+    ma:
+      app-id: ${WX_APP_ID:}
+      app-secret: ${WX_APP_SECRET:}

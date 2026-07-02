@@ -1,0 +1,33 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/scanner/scanner",
+    "pages/order/order",
+    "pages/order/confirm",
+    "pages/player/player",
+    "pages/gallery/gallery",
+    "pages/gallery/detail"
+  ],
+  "window": {
+    "backgroundTextStyle": "dark",
+    "navigationBarBackgroundColor": "#1a1a2e",
+    "navigationBarTitleText": "看一看",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f5f5f5"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#1a73e8",
+    "borderStyle": "white",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页", "iconPath": "static/icons/home.png", "selectedIconPath": "static/icons/home-active.png" },
+      { "pagePath": "pages/scanner/scanner", "text": "扫码", "iconPath": "static/icons/scan.png", "selectedIconPath": "static/icons/scan-active.png" },
+      { "pagePath": "pages/gallery/gallery", "text": "我的", "iconPath": "static/icons/user.png", "selectedIconPath": "static/icons/user-active.png" }
+    ]
+  },
+  "permission": {
+    "scope.userLocation": { "desc": "用于定位附近景区" }
+  },
+  "plugins": {},
+  "sitemapLocation": "sitemap.json"
+}
